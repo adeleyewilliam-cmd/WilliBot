@@ -1,0 +1,41 @@
+# Private credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Private databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Workspace configuration
+.willibot-project.json
+
+# IDE settings
+.idea/
+.vscode/
+
+# Frontend dependencies
+node_modules/
+dist/
+build/
+
+# Backups and logs
+*_backup.py
+*.bak
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
