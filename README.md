@@ -118,3 +118,34 @@ Relevant retrieved source code may be transmitted to the configured external AI 
 MSc Physics (Distinction)
 
 Independent AI application developer with interests in LLM engineering, scientific computing, computational physics, and intelligent software systems.
+
+## Application Showcase
+
+### 1. Main Interface
+Modern conversational AI workspace with persistent conversation history.
+
+![Main Interface](screenshots/01-interface.png)
+
+### 2. Scientific and Mathematical Reasoning
+Quantum mechanics derivations with LaTeX mathematical rendering.
+
+![Scientific Reasoning A](screenshots/02-scientific-reasoning%20part%20a.png)
+
+![Scientific Reasoning B](screenshots/02-scientific-reasoning%20part%20b.png)
+
+### 3. Project Intelligence
+Local source-code exploration, keyword search and precise line references.
+
+![Project Intelligence](screenshots/03-project-intelligence.png)
+
+### 4. Hybrid Codebase Intelligence
+Cross-file architectural analysis with source-level citations.
+
+![Hybrid Intelligence A](screenshots/04-hybrid-intelligence%201.png)
+
+![Hybrid Intelligence B](screenshots/04-hybrid-intelligence%202.webp)
+
+### 5. Deterministic Intelligence
+Static source-code retrieval without LLM inference for supported queries.
+
+![Deterministic Lookup](screenshots/05-deterministic-lookup.webp)
