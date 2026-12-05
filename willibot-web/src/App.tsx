@@ -183,12 +183,27 @@ function CodeBlock({ children }: { children: ReactNode }) {
 // MARKDOWN MESSAGE RENDERER
 // ------------------------------------------------
 
+function normalizeMath(content: string): string {
+  // Leave fenced and inline code untouched.
+  const segments = content.split(
+    /(```[\s\S]*?(?:```|$)|~~~[\s\S]*?(?:~~~|$)|`+[^`\n]*`+)/g
+  )
+  return segments.map((segment, index) => {
+    if (index % 2 === 1) return segment
+    return segment
+      .replace(/\\\[([\s\S]*?)\\\]/g,
+        (_, equation: string) => '\n\n$$\n' + equation.trim() + '\n$$\n\n')
+      .replace(/\\\(([^\n]*?)\\\)/g,
+        (_, equation: string) => '$' + equation.trim() + '$')
+  }).join('')
+}
+
 function MarkdownMessage({ content }: { content: string }) {
   return (
     <div className="markdown-content min-w-0">
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeHighlight, rehypeKatex]}
+        rehypePlugins={[rehypeKatex, rehypeHighlight]}
         components={{
           pre: ({ children }) => (
             <CodeBlock>{children}
@@ -320,7 +335,7 @@ function MarkdownMessage({ content }: { content: string }) {
           ),
         }}
       >
-        {content}
+        {normalizeMath(content)}
       </ReactMarkdown>
     </div>
   )

@@ -23,3 +23,20 @@ body {
 button, input, textarea {
   font: inherit;
 }
+
+/* WilliBot mathematical rendering */
+.markdown-content .katex { font-size: 1.08em; color: inherit; }
+.markdown-content .katex-display {
+  max-width: 100%; overflow-x: auto; overflow-y: hidden;
+  margin: 1.5rem 0; padding: 0.75rem 0;
+}
+.markdown-content .katex-error { color: #fca5a5; overflow-wrap: anywhere; }
+.markdown-content { overflow-wrap: break-word; min-width: 0; }
+/* Fix KaTeX border interference */
+/* Restore KaTeX equation box positioning */
+/* Restore KaTeX's native box layout */
+.markdown-content .katex .fbox,
+.markdown-content .katex .fcolorbox {
+  box-sizing: border-box;
+  width: 100%;
+}

@@ -472,6 +472,14 @@ def build_system_message(memory_summary: str) -> dict:
 You are WilliBot, a friendly, intelligent, reliable, and helpful AI assistant.
 
 Give accurate, clear, and useful answers.
+
+MATHEMATICAL FORMATTING REQUIREMENTS:
+- Use valid LaTeX with $...$ for inline math.
+- Use $$ delimiters on separate lines for display math.
+- Never use bare square brackets or parentheses as math delimiters.
+- Do not put rendered equations in Markdown code blocks.
+- Preserve signs, subscripts, superscripts and complete LaTeX commands.
+- Explain derivations step by step when requested.
 Follow the user's instructions carefully.
 When writing code, provide complete and correct code when requested.
 Do not claim to have performed actions you have not performed.
@@ -705,20 +713,51 @@ def chat(request: ChatRequest):
                 yield direct
                 return
             project_context = None
+
             try:
                 route = route_project(user_message)
-                project_context = graph_context(user_message)
-                if project_context:
-                    route = "graph"
-                else:
-                    project_context = retrieve_project_context(user_message, max_files=4, max_chars=8000)
-                if project_context and route == "agent":
-                    print("[WilliBot V3.3] Bounded investigation", flush=True)
-                    project_context = investigate_project(client, MODEL, user_message, project_context) or project_context
-                print(f"[WilliBot V3.3] Route: {route}", flush=True)
-            except Exception as error:
-                print(f"[WilliBot V3.3] Retrieval fallback: {type(error).__name__}", flush=True)
 
+                if route != "general":
+                    project_context = graph_context(user_message)
+
+                    if project_context:
+                        route = "graph"
+                    else:
+                        project_context = retrieve_project_context(
+                            user_message,
+                            max_files=4,
+                            max_chars=8000,
+                        )
+
+                    if project_context and route == "agent":
+                        print(
+                            "[WilliBot V3.6] Bounded investigation",
+                            flush=True,
+                        )
+
+                        project_context = (
+                                investigate_project(
+                                    client,
+                                    MODEL,
+                                    user_message,
+                                    project_context,
+                                )
+                                or project_context
+                        )
+
+                print(
+                    f"[WilliBot V3.6] Route: {route}",
+                    flush=True,
+                )
+
+            except Exception as error:
+                project_context = None
+
+                print(
+                    f"[WilliBot V3.6] Retrieval fallback: "
+                    f"{type(error).__name__}",
+                    flush=True,
+                )
             # The current user message has already been saved and is
             # therefore included in history. Do not append it twice.
             system_message = build_system_message(memory_summary)

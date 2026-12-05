@@ -226,10 +226,29 @@ def direct_lookup(query: str) -> str | None:
 
 
 def route_project(query: str) -> str:
-    if re.search(r"\b(audit|investigate|trace)\b", query, re.I):
-        return 'agent'
-    return 'retrieval'
+    query = query.strip()
 
+    explicit_file = re.search(
+        r"\b[\w./-]+\.(?:py|tsx|ts|jsx|js|json|css|html|sql|toml|yaml|yml)\b",
+        query,
+        re.I,
+    )
+
+    workspace_reference = re.search(
+        r"\b(?:my|our|this|current|selected|local)\s+"
+        r"(?:project|workspace|repository|repo|codebase|"
+        r"backend|frontend|source code|implementation)\b",
+        query,
+        re.I,
+    )
+
+    if not explicit_file and not workspace_reference:
+        return "general"
+
+    if re.search(r"\b(audit|investigate|trace)\b", query, re.I):
+        return "agent"
+
+    return "retrieval"
 
 def evidence_registry(evidence: str) -> dict:
     registry = {}
