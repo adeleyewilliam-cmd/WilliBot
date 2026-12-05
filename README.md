@@ -143,9 +143,9 @@ Cross-file architectural analysis with source-level citations.
 
 ![Hybrid Intelligence A](screenshots/04-hybrid-intelligence%201.png)
 
-![Hybrid Intelligence B](screenshots/04-hybrid-intelligence%202.webp)
+![Hybrid Intelligence B](screenshots/04-hybrid-intelligence%202.png)
 
 ### 5. Deterministic Intelligence
 Static source-code retrieval without LLM inference for supported queries.
 
-![Deterministic Lookup](screenshots/05-deterministic-lookup.webp)
+![Deterministic Lookup](screenshots/05-deterministic-lookup.png)
